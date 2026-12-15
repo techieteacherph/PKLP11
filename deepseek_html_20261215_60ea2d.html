@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="theme-color" content="#06162f">
+<title>PKLP@11 | Pag-aaral ng Kasaysayan at Lipunang Pilipino</title>
+<style>
+:root{
+  --navy:#eaf3ff;--blue:#4aa3ff;--sky:rgba(74,163,255,.16);--gold:#f4b942;
+  --ink:#dbe8fb;--muted:#9db3d0;--paper:#06162f;--green:#3ddc97;--red:#ff6b73;
+  --line:rgba(120,170,255,.28);--glow:0 0 0 1px rgba(244,185,66,.30),0 0 18px rgba(244,185,66,.16);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);font:16px/1.55 "Segoe UI",Arial,sans-serif;
+  background-color:#06162f;
+  background-image:
+    linear-gradient(rgba(74,163,255,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(74,163,255,.07) 1px,transparent 1px),
+    radial-gradient(ellipse at 15% 0%,rgba(36,99,166,.55),transparent 55%),
+    radial-gradient(ellipse at 95% 100%,rgba(244,185,66,.10),transparent 50%);
+  background-size:32px 32px,32px 32px,auto,auto;background-attachment:fixed;
+}
+.wrap{max-width:1050px;margin:auto;padding:0 max(18px,env(safe-area-inset-left,0px)) 0 max(18px,env(safe-area-inset-right,0px))}
+header{
+  background:linear-gradient(120deg,rgba(6,22,47,.96),rgba(14,48,98,.92));
+  border-bottom:1px solid rgba(244,185,66,.5);box-shadow:0 0 24px rgba(244,185,66,.2);
+  padding:18px 0;
+}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{
+  width:56px;height:56px;border-radius:14px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(145deg,#f4b942,#4aa3ff);color:#06162f;font-weight:900;line-height:1;
+  box-shadow:0 0 18px rgba(244,185,66,.55);border:1px solid rgba(255,255,255,.35);text-align:center;
+}
+.logo span{font-size:1.05rem}.logo small{display:block;font-size:.58rem;letter-spacing:.08em}
+header h1{font-size:clamp(1rem,3.4vw,1.55rem);margin:2px 0;line-height:1.2;text-shadow:0 0 14px rgba(74,163,255,.6)}
+header .sub{font-size:.72rem;opacity:.9;color:#b9d3f2;line-height:1.3;margin-top:3px}
+.hd{display:flex;gap:6px;align-items:center;flex-direction:column}
+.badge{background:rgba(244,185,66,.16);border:1px solid rgba(244,185,66,.55);color:var(--gold);border-radius:999px;padding:5px 12px;font-size:.78rem}
+nav{background:rgba(6,22,47,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;gap:6px;overflow:auto;padding-top:8px;padding-bottom:8px}
+nav button{
+  white-space:nowrap;border:0;background:none;padding:9px 13px;border-radius:9px;color:var(--muted);
+  font:inherit;font-weight:700;cursor:pointer;min-height:44px;
+}
+nav button.on{background:rgba(244,185,66,.14);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(244,185,66,.55)}
+main{padding:22px 0 70px}
+.panel{
+  background:rgba(9,32,70,.80);border:1px solid rgba(244,185,66,.34);box-shadow:var(--glow);
+  backdrop-filter:blur(3px);color:var(--ink);border-radius:14px;padding:20px;margin-bottom:16px;
+}
+h2,h3{color:#fff;margin:0 0 10px}h2{text-shadow:0 0 12px rgba(74,163,255,.45)}
+h3{margin-top:14px}.muted{color:var(--muted)}.small{font-size:.88rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tile{
+  position:relative;background:rgba(12,40,84,.82);border:1px solid rgba(244,185,66,.32);
+  box-shadow:0 0 14px rgba(74,163,255,.14);color:var(--ink);border-radius:16px;padding:13px;
+  text-align:left;font:inherit;cursor:pointer;width:100%;
+}
+button.tile:hover{border-color:var(--gold);box-shadow:0 0 20px rgba(244,185,66,.38)}
+.tile b{display:block;color:#fff}
+.bar{height:7px;background:rgba(255,255,255,.12);border-radius:9px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#4aa3ff,#f4b942);box-shadow:0 0 8px rgba(244,185,66,.55);transition:width .5s ease}
+.callout{border-left:4px solid var(--gold);background:rgba(244,185,66,.10);padding:11px 15px;border-radius:8px;margin:12px 0}
+.callout.good{border-left-color:var(--green);background:rgba(61,220,151,.10)}
+.p,.s,.d{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;margin:4px 4px 4px 0;min-height:44px}
+.p{background:linear-gradient(180deg,#ffd36b,#f4b942);color:#10233d;box-shadow:0 0 14px rgba(244,185,66,.40)}
+.s{background:rgba(74,163,255,.16);color:#cfe6ff;border:1px solid rgba(74,163,255,.42)}
+.d{background:rgba(255,107,115,.16);color:#ffb3b8}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{width:100%;padding:11px;border:1px solid #7fb4ff;border-radius:9px;font:inherit;background:#f4f8ff;color:#10233d}
+label{display:block;font-weight:700;margin:11px 0 5px;color:#dbe8fb}
+label.ck{display:flex;gap:9px;font-weight:500;margin:6px 0;align-items:flex-start}
+label.ck input{width:auto;margin-top:4px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{flex:1;min-width:120px}
+.fb{font-weight:700;margin-top:8px}.ok{color:var(--green)}.no{color:#ff9aa1}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:rgba(255,255,255,.03)}
+.opts{display:grid;gap:8px;margin:8px 0}
+.opt{
+  display:block;width:100%;text-align:left;margin:0;background:rgba(12,40,84,.82);color:var(--ink);
+  border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;cursor:pointer;min-height:44px;
+}
+.opt[aria-pressed="true"]{border-color:var(--gold);background:rgba(244,185,66,.18)}
+.opt.good{border-color:var(--green);background:rgba(61,220,151,.14)}
+.opt.bad{border-color:var(--red);background:rgba(255,107,115,.14)}
+.opt[aria-disabled="true"]{cursor:default}
+.mbadge,.chip{display:inline-block;padding:2px 10px;border-radius:999px;background:rgba(74,163,255,.2);color:#cfe6ff;font-size:.72rem;font-weight:700}
+.chip{margin:2px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+th{background:rgba(74,163,255,.2);color:#fff}
+.tw{overflow:auto}
+footer{background:rgba(3,12,28,.96);border-top:1px solid rgba(244,185,66,.38);color:#d9e8f8;padding:18px;text-align:center;font-size:.88rem}
+footer a{color:#fff;font-weight:700}
+.hidden{display:none!important}
+.pbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:10px;
+  padding:8px max(14px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));
+  background:#102744;color:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.25);border-top:1px solid rgba(244,185,66,.5);
+}
+.pb-code{background:var(--gold);color:#102744;border-radius:8px;padding:2px 9px;font-size:.9rem;white-space:nowrap}
+.pb-bar{flex:1;height:12px;border-radius:999px;background:rgba(255,255,255,.22);overflow:hidden;min-width:60px}
+.pb-bar i{display:block;height:100%;background:linear-gradient(90deg,#7ee0a2,#f4b942);border-radius:999px;transition:width .5s}
+.pb-txt{font-size:.8rem;white-space:nowrap}
+body.has-pb{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+#adm{padding-top:14px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:4px 0}
+@media(max-width:560px){
+  header{padding:14px 0}.logo{width:44px;height:44px}.logo span{font-size:.88rem}
+  header h1{font-size:.98rem}main{padding:14px 0 60px}.panel{padding:15px}
+}
+@media print{nav,.no-print,footer,#pbar{display:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><div><span>PK</span><small>LP@11</small></div></div>
+      <div>
+        <h1>PKLP@11 | Pag-aaral ng Kasaysayan at Lipunang Pilipino</h1>
+        <div class="sub">Grade 11 · Strengthened Senior High School · Three-Term Budget of Work</div>
+      </div>
+    </div>
+    <div class="hd">
+      <button class="s no-print" id="admbtn" data-a="admin">Admin ▾</button>
+      <span class="badge" id="net">offline-ready</span>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap" id="nav"></div></nav>
+<section id="adm" class="wrap hidden"></section>
+<main class="wrap" id="app"></main>
+
+<footer>
+  Owner: PKLP@11 Team · <a href="#" onclick="return false">Privacy Notice</a> ·
+  <a href="#" onclick="return false">Terms and Conditions</a> ·
+  <a href="#" data-a="go" data-v="collab">Content Collaborators</a>
+</footer>
+
+<div id="pbar" class="pbar hidden" role="status"></div>
+
+<script>
+/* =========================================================
+   PKLP@11 — Version 1
+   Same architecture as the General Mathematics learning aid:
+   - offline-first, localStorage state
+   - lessons, practice, check-up, tests, progress, leaderboard
+   - optional Apps Script / Google Sheet integration
+   ========================================================= */
+
+const APP='PKLP@11';
+const CFG={
+  /* === PALITAN ANG DALAWANG LINYANG ITO === */
+  sheet:'PKLP11_SHEET_ID_PLACEHOLDER',
+  hook:'PKLP11_APPS_SCRIPT_URL_PLACEHOLDER',
+  logo:'', // optional: URL or data URI; blank = inline PKLP logo
+  owner:'PKLP@11 Team',
+  adminPin:'PKLP-ADMIN'
+};
+
+const $=s=>document.querySelector(s);
+const LS=localStorage;
+const J=(k,d)=>{try{const v=JSON.parse(LS.getItem(APP+'_'+k));return v==null?d:v}catch(e){return d}};
+const S=(k,v)=>{try{LS.setItem(APP+'_'+k,JSON.stringify(v))}catch(e){}};
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ML=['A','B','C','D'];
+const TN=['','Unang Termino','Ikalawang Termino','Ikatlong Termino'];
+
+/* ---------- Lesson content: first term detailed, others structured placeholders ---------- */
+function genericItems(topic,concept){
+  return [
+    {q:`Alin sa mga sumusunod ang pinakamahusay na naglalarawan sa ${topic}?`,
+     opts:[concept,'Isang uri ng libangan lamang','Hindi kaugnay ng kasaysayan','Wala sa nabanggit'],
+     c:0,sol:`Ang ${topic} ay pangunahing nauugnay sa: ${concept}.`,sk:'Konsepto'},
+    {q:`Bakit mahalaga ang ${topic} sa pag-aaral ng kasaysayan at lipunang Pilipino?`,
+     opts:['Nakakatulong ito sa pag-unawa sa pagkakakilanlan at pagbabago sa lipunan','Pinapalitan nito ang lahat ng primaryang sanggunian','Nagbibigay ito ng aliwan lamang','Hindi ito mahalaga'],
+     c:0,sol:'Mahalaga ito sa pag-unawa sa pagkakakilanlan at pagbabago sa lipunan.',sk:'Kahalagahan'}
+  ];
+}
+function MK(t,w,lab,dom,title,tg,intro,items){
+  return {id:`${t}-${w}`,t,w,lab,dom,title,tg,intro,items};
+}
+
+const L=[
+  MK(1,1,'Linggo 1','Kasaysayan at Lipunan','Kamalayang Pangkasaysayan',
+    ['Natatalakay ang kahulugan at katuturan ng kamalayang pangkasaysayan.',
+     'Naipaliliwanag ang kahalagahan ng kamalayang pangkasaysayan sa pambansang pagkakakilanlan.',
+     'Nakapag-uugnay ng mga pangyayari sa kasaysayan sa kasalukuyang pamumuhay.'],
+    'Ang kamalayang pangkasaysayan ay ang pag-unawa sa nakaraan bilang bahagi ng kasalukuyan at hinaharap ng isang lipunan. Ito ang nag-uugnay sa tao sa kaniyang kolektibong alaala, pagkakakilanlan, at tungkulin sa bayan.',
+    [
+      {q:'Ano ang pangunahing kahulugan ng kamalayang pangkasaysayan?',
+       opts:['Pag-unawa sa nakaraan bilang bahagi ng kasalukuyan at hinaharap','Pagsasaulo ng lahat ng petsa at pangalan','Pag-aaral ng heograpiya lamang','Panonood ng mga dokumentaryo'],
+       c:0,sol:'Ang kamalayang pangkasaysayan ay pag-unawa sa nakaraan sa ugnayan nito sa kasalukuyan at hinaharap.',sk:'Kahulugan'},
+      {q:'Alin sa mga sumusunod ang palatandaan ng pagkakaroon ng kamalayang pangkasaysayan?',
+       opts:['Nauunawaan ang sanhi at bunga ng mga pangyayari','Tinatanggap ang lahat ng impormasyon nang walang pagsusuri','Hindi pinapansin ang mga primaryang sanggunian','Iginigiit ang isang panig lamang'],
+       c:0,sol:'Kasama rito ang pagsusuri sa sanhi at bunga at paggamit ng mga sanggunian.',sk:'Palatandaan'},
+      {q:'Bakit mahalaga ang kamalayang pangkasaysayan sa pambansang pagkakakilanlan?',
+       opts:['Nakapagbibigay ito ng batayan sa pagkakaisa at pagpapahalaga sa kultura','Pinapalitan nito ang wika ng bansa','Nagsisilbi itong eksaktong prediksiyon ng hinaharap','Hindi ito nakaaapekto sa lipunan'],
+       c:0,sol:'Ang kolektibong alaala ay bahagi ng pagkakakilanlan at pagkakaisa.',sk:'Kahalagahan'},
+      {q:'Paano naaapektuhan ng heograpiya ang kamalayang pangkasaysayan ng mga Pilipino?',
+       opts:['Nakikilala nito ang lokal na karanasan at pagkakaiba-iba ng mga rehiyon','Pinagkakaisa nito ang lahat ng rehiyon nang walang pagkakaiba','Hindi ito may kaugnayan sa kasaysayan','Tumutukoy ito sa panahon lamang'],
+       c:0,sol:'Ang heograpiya ay nagbibigay ng lokal na konteksto sa karanasang pangkasaysayan.',sk:'Heograpiya'}
+    ]),
+  MK(1,2,'Linggo 2','Kasaysayan at Lipunan','Ugnayan ng Heograpiya at Kasaysayan',
+    ['Naipaliliwanag ang ugnayan ng heograpiya at kasaysayan.','Natutukoy ang implikasyon ng lokasyon sa pagbuo ng lipunang Pilipino.'],
+    'Tinatalakay ang heograpiya bilang balangkas ng karanasang pangkasaysayan: lokasyon, klima, anyong lupa, at tubig.',
+    genericItems('ugnayan ng heograpiya at kasaysayan','lokasyon, klima, at likas na yaman na humuhubog sa pamumuhay')),
+  MK(1,3,'Linggo 3','Kasaysayan at Lipunan','Sinaunang Lipunang Pilipino',
+    ['Natatalakay ang katangian ng sinaunang lipunang Pilipino.','Naipaliliwanag ang mga institusyong panlipunan bago ang kolonyalismo.'],
+    'Sinaunang barangay, pamilya, relihiyon, kalakalan, at ugnayang panlipunan.',
+    genericItems('sinaunang lipunang Pilipino','barangay, pamilya, kalakalan, at paniniwalang panlipunan')),
+  MK(1,4,'Linggo 4','Kultura at Lipunan','Kalinangang Pilipino',
+    ['Natutukoy ang mga elemento ng kalinangang Pilipino.','Naipaliliwanag ang pagpapahalaga sa kultura at identidad.'],
+    'Kalinangan bilang kabuuan ng wika, sining, paniniwala, kaugalian, at institusyon.',
+    genericItems('kalinangang Pilipino','wika, sining, paniniwala, at kaugalian ng mga Pilipino')),
+  MK(1,5,'Linggo 5','Kasaysayan at Lipunan','Kolonyalismong Espanyol',
+    ['Natatalakay ang mga patakaran at epekto ng kolonyalismong Espanyol.','Nasusuri ang mga pagbabago sa lipunang Pilipino.'],
+    'Reduccion, encomienda, tributo, Kristiyanisasyon, at mga pag-aalsa.',
+    genericItems('kolonyalismong Espanyol','mga patakarang kolonyal at epekto nito sa lipunan')),
+  MK(1,6,'Linggo 6','Kasaysayan at Lipunan','Kilusang Repormista at Rebolusyon',
+    ['Naipaliliwanag ang mga layunin ng kilusang repormista.','Nasusuri ang mga dahilan ng rebolusyong Pilipino.'],
+    'Propaganda, La Liga Filipina, Katipunan, at Rebolusyon ng 1896.',
+    genericItems('kilusang repormista at rebolusyon','paghingi ng reporma at pakikibaka para sa kalayaan')),
+  MK(1,7,'Linggo 7','Kasaysayan at Lipunan','Kolonyalismong Amerikano',
+    ['Natatalakay ang mga patakaran ng kolonyalismong Amerikano.','Nasusuri ang epekto ng edukasyon at pamahalaan.'],
+    'Digmaang Pilipino-Amerikano, edukasyon, Komonwelt, at pagbabagong pampulitika.',
+    genericItems('kolonyalismong Amerikano','edukasyon, pamahalaan, at mga patakarang kolonyal')),
+  MK(1,8,'Linggo 8','Kasaysayan at Lipunan','Panahon ng Hapon',
+    ['Natatalakay ang mga pangyayari sa panahon ng Hapon.','Naipaliliwanag ang epekto ng okupasyon sa lipunan.'],
+    'Okupasyong Hapon, gerilya, puppet republic, at mga karanasan ng mamamayan.',
+    genericItems('panahon ng Hapon','okupasyon, gerilya, at epekto sa pamumuhay ng mga Pilipino')),
+  MK(1,9,'Linggo 9','Kasaysayan at Lipunan','Kontemporanyong Pilipinas',
+    ['Nasusuri ang mga pangyayari sa kontemporanyong kasaysayan.','Naipaliliwanag ang mga isyung panlipunan ng kasalukuyan.'],
+    'Batas Militar, EDSA, demokratisasyon, at mga isyung kontemporanyo.',
+    genericItems('kontemporanyong Pilipinas','mga pangyayari at isyu mula sa Batas Militar hanggang sa kasalukuyan')),
+  MK(1,10,'Linggo 10','Kasaysayan at Lipunan','Pambansang Pagkakakilanlan',
+    ['Naipaliliwanag ang pagbuo ng pambansang pagkakakilanlan.','Napapahalagahan ang papel ng kasaysayan sa identidad.'],
+    'Pambansang identidad bilang produkto ng kasaysayan, kultura, at kolektibong karanasan.',
+    genericItems('pambansang pagkakakilanlan','pagkakaisa, kultura, at kolektibong alaala')),
+
+  MK(2,1,'Linggo 1','Pananaliksik sa Kasaysayan','Pagsusuri ng Primaryang Sanggunian',
+    ['Natutukoy ang uri ng primaryang sanggunian.','Nasusuri ang bisa at limitasyon ng sanggunian.'],
+    'Primaryang sanggunian: dokumento, larawan, oral history, artifact.',
+    genericItems('primaryang sanggunian','dokumento, larawan, at artifact mula sa panahon ng pangyayari')),
+  MK(2,2,'Linggo 2','Pananaliksik sa Kasaysayan','Historiograpiyang Pilipino',
+    ['Natatalakay ang mga paaralan ng historiograpiyang Pilipino.','Naipaliliwanag ang iba’t ibang pananaw sa kasaysayan.'],
+    'Mga perspektiba sa pagsulat ng kasaysayan ng Pilipinas.',
+    genericItems('historiograpiyang Pilipino','mga paaralan at pananaw sa pagsulat ng kasaysayan')),
+  MK(2,3,'Linggo 3','Pananaliksik sa Kasaysayan','Pantayong Pananaw',
+    ['Naipaliliwanag ang pantayong pananaw.','Nasusuri ang kahalagahan ng pananaw ng mga Pilipino sa kasaysayan.'],
+    'Pantayong pananaw bilang lapit na nakasandig sa karanasan at wika ng mga Pilipino.',
+    genericItems('pantayong pananaw','pananaw na mula sa karanasan at wika ng mga Pilipino')),
+  MK(2,4,'Linggo 4','Kasaysayang Lokal','Kasaysayang Lokal',
+    ['Napapahalagahan ang kasaysayang lokal.','Nakapagsasagawa ng panimulang pagsasaliksik sa lokal na kasaysayan.'],
+    'Lokal na kasaysayan bilang bahagi ng pambansang kasaysayan.',
+    genericItems('kasaysayang lokal','kasaysayan ng komunidad at lokal na karanasan')),
+  MK(2,5,'Linggo 5','Kultura at Lipunan','Kalinangan at Identidad',
+    ['Naipaliliwanag ang kaugnayan ng kultura at identidad.','Natutukoy ang mga banta sa kalinangan.'],
+    'Kalinangan, identidad, at konserbasyon.',
+    genericItems('kalinangan at identidad','kultura bilang batayan ng pagkakakilanlan')),
+  MK(2,6,'Linggo 6','Kultura at Lipunan','Wika at Kasaysayan',
+    ['Naipaliliwanag ang papel ng wika sa kasaysayan.','Nasusuri ang pagbabago ng wika sa lipunan.'],
+    'Wika bilang tagapagdala ng karanasan at kolektibong alaala.',
+    genericItems('wika at kasaysayan','wika bilang tagapagdala ng kultura at alaala')),
+  MK(2,7,'Linggo 7','Kultura at Lipunan','Relihiyon at Lipunan',
+    ['Natatalakay ang papel ng relihiyon sa lipunang Pilipino.','Nasusuri ang implikasyon nito sa kultura at kasaysayan.'],
+    'Relihiyon, paniniwala, at institusyong panlipunan.',
+    genericItems('relihiyon at lipunan','papel ng relihiyon sa kultura at lipunan')),
+  MK(2,8,'Linggo 8','Kultura at Lipunan','Kababaihan at Kasaysayan',
+    ['Napapahalagahan ang ambag ng kababaihan sa kasaysayan.','Nasusuri ang mga isyu ng kasarian sa lipunan.'],
+    'Kababaihan, kasarian, at pagbabago sa lipunan.',
+    genericItems('kababaihan at kasaysayan','ambag at karanasan ng kababaihan sa lipunan')),
+  MK(2,9,'Linggo 9','Kultura at Lipunan','Kabataan at Pagbabago',
+    ['Naipaliliwanag ang papel ng kabataan sa pagbabago.','Nasusuri ang mga isyu ng kabataan sa kasalukuyan.'],
+    'Kabataan bilang ahente ng pagbabago sa lipunan.',
+    genericItems('kabataan at pagbabago','papel ng kabataan sa panlipunang pagbabago')),
+  MK(2,10,'Linggo 10','Kultura at Lipunan','Kasaysayan at Media',
+    ['Nasusuri ang representasyon ng kasaysayan sa media.','Naipaliliwanag ang epekto ng media sa kolektibong alaala.'],
+    'Media, representasyon, at pampublikong kasaysayan.',
+    genericItems('kasaysayan at media','representasyon ng nakaraan sa media')),
+
+  MK(3,1,'Linggo 1','Pananaliksik at Proyekto','Pananaliksik sa Kasaysayan',
+    ['Nakapagpaplano ng pananaliksik sa kasaysayan.','Natutukoy ang mga hakbang sa pananaliksik.'],
+    'Pananaliksik: tanong, sanggunian, pagsusuri, at presentasyon.',
+    genericItems('pananaliksik sa kasaysayan','pagpaplano, pangangalap ng datos, at pagsusuri')),
+  MK(3,2,'Linggo 2','Pananaliksik at Proyekto','Oral History',
+    ['Natatalakay ang oral history bilang metodo.','Nakapagsasagawa ng panayam at pagsusuri nito.'],
+    'Oral history: panayam, memorya, at interpretasyon.',
+    genericItems('oral history','panayam at memorya bilang sanggunian')),
+  MK(3,3,'Linggo 3','Pananaliksik at Proyekto','Digital History',
+    ['Natutukoy ang mga digital na kasangkapan sa kasaysayan.','Naipaliliwanag ang etika sa digital na pananaliksik.'],
+    'Digital na arkibo, database, at online na presentasyon.',
+    genericItems('digital history','digital na arkibo at kasangkapan sa pananaliksik')),
+  MK(3,4,'Linggo 4','Pamana at Konserbasyon','Pamana at Konserbasyon',
+    ['Napapahalagahan ang pamanang kultural.','Natutukoy ang mga paraan ng konserbasyon.'],
+    'Pamana, konserbasyon, at pagpapanatili ng kultura.',
+    genericItems('pamana at konserbasyon','pagpapanatili ng pamanang kultural')),
+  MK(3,5,'Linggo 5','Pamana at Konserbasyon','Museo at Arkibo',
+    ['Natatalakay ang papel ng museo at arkibo.','Naipaliliwanag ang kahalagahan ng pag-iingat ng dokumento.'],
+    'Museo, arkibo, at pamamahala ng koleksiyon.',
+    genericItems('museo at arkibo','pag-iingat at pagpapakita ng mga koleksiyon')),
+  MK(3,6,'Linggo 6','Proyekto','Pagpaplano ng Proyekto',
+    ['Nakabubuo ng plano para sa proyekto.','Natutukoy ang mga hakbang at inaasahang awtput.'],
+    'Proyekto: layunin, hakbang, timeline, at awtput.',
+    genericItems('pagpaplano ng proyekto','layunin, hakbang, at inaasahang awtput')),
+  MK(3,7,'Linggo 7','Proyekto','Awtentikong Pagtataya',
+    ['Naipaliliwanag ang awtentikong pagtataya.','Nakapagdidisenyo ng pamantayan sa pagtataya.'],
+    'Awtentikong pagtataya: produkto, pagganap, at rubrik.',
+    genericItems('awtentikong pagtataya','produkto at pagganap na may kaugnayan sa tunay na buhay')),
+  MK(3,8,'Linggo 8','Proyekto','Presentasyon ng Pananaliksik',
+    ['Nakapagpapresenta ng resulta ng pananaliksik.','Nakapagbibigay ng malinaw at may batayang konklusyon.'],
+    'Presentasyon, argumento, at ebidensiya.',
+    genericItems('presentasyon ng pananaliksik','paglalahad ng datos at konklusyon')),
+  MK(3,9,'Linggo 9','Proyekto','Pagninilay at Ebalwasyon',
+    ['Nakapagninilay sa proseso ng pagkatuto.','Nakapagbibigay ng ebalwasyon sa awtput.'],
+    'Pagninilay, ebalwasyon, at pagpapabuti.',
+    genericItems('pagninilay at ebalwasyon','pagsusuri sa proseso at awtput')),
+  MK(3,10,'Linggo 10','Proyekto','Pinal na Proyekto',
+    ['Nakapagtatanghal ng pinal na proyekto.','Naipamamalas ang kasanayan sa pananaliksik at presentasyon.'],
+    'Pinal na proyekto bilang kulminasyon ng termino.',
+    genericItems('pinal na proyekto','kulminasyon ng pananaliksik at presentasyon'))
+];
+
+const byId=id=>L.find(e=>e.id===id);
+const shuffle=(a,r=Math.random)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pickItems=(e,n)=>{const p=[];let pool=shuffle([...e.items]);while(p.length<n){if(!pool.length)pool=shuffle([...e.items]);p.push(pool.pop())}return p.slice(0,n)};
+
+/* ---------- State ---------- */
+let prof=J('prof',{name:'',sec:''});
+let prog=J('prog',{});           // {lessonId:{prac:0,att:0}}
+let chk=J('chk',{});             // {lessonId.index:true}
+let quizRes=J('quizRes',{});     // {lessonId:{score,total,at}}
+let board=J('board',[]);
+let modes=J('modes',{default:'A',sections:{},open:{}});
+let adminOn=J('adminOn',false);
+let V='home',TERM=J('term',1),W=null,practice=null,quiz=null,test=null;
+
+function K(id){return APP+'_'+id}
+function pct(id){
+  const e=byId(id);if(!e)return 0;
+  const q=quizRes[id];const qp=q?Math.round(q.score/q.total*70):0;
+  const c=e.tg.filter((_,k)=>chk[id+'.'+k]).length;
+  const cp=e.tg.length?Math.round(c/e.tg.length*30):0;
+  return Math.min(100,qp+cp);
+}
+function overall(){return Math.round(L.reduce((s,e)=>s+pct(e.id),0)/L.length)}
+
+/* ---------- Views ---------- */
+function nav(){
+  const tabs=[['home','Home'],['weeks','Aralin'],['tests','Pagsusulit'],['results','Progress'],['board','Leaderboard']];
+  $('#nav').innerHTML=tabs.map(t=>`<button data-a="go" data-v="${t[0]}" class="${V===t[0]||(V==='week'||V==='quiz'||V==='test')&&t[0]==='weeks'?'on':''}">${t[1]}</button>`).join('');
+}
+function homeView(){
+  return `<div class="panel"><h2>Welcome sa PKLP@11</h2>
+  <p>Piliin ang linggo ng Budget of Work. Bawat paksa ay may practice at check-up. Gumagana offline ang app; ang mga sagot ay nakaimbak sa device na ito.</p>
+  <label for="nm">Buong Pangalan</label><input id="nm" value="${E(prof.name)}" autocomplete="name">
+  <label for="sc">Grade / Seksyon</label><input id="sc" value="${E(prof.sec)}" placeholder="e.g., Grade 11 – Rizal">
+  <p><button class="p" data-a="saveprof">I-save at magsimula</button><span class="fb" id="msg"></span></p>
+  <div class="callout">Ang bawat check-up ay isang beses lang isusumite sa device na ito. Unlimited ang practice.</div></div>
+  <div class="panel"><h3>Overall mastery: ${overall()}%</h3><div class="bar"><i style="width:${overall()}%"></i></div>
+  <p class="small muted">Tumataas ang mastery sa bawat tamang practice at check-up.</p></div>`;
+}
+function weeksView(){
+  return `<div class="tabs">${[1,2,3].map(t=>`<button class="${t===TERM?'p':'s'}" data-a="term" data-t="${t}">${TN[t]}</button>`).join('')}</div>
+  <div class="grid">${L.filter(e=>e.t===TERM).map(e=>`<button class="tile" data-a="open" data-id="${e.id}">
+    <span class="small muted">${e.lab} · ${e.dom}</span><b>${E(e.title)}</b>
+    <div class="bar"><i style="width:${pct(e.id)}%"></i></div>
+  </button>`).join('')}</div>`;
+}
+function weekView(){
+  const e=byId(W);if(!e)return '<div class="panel">Hindi mahanap ang aralin.</div>';
+  if(!practice)practice={item:pickItems(e,1)[0],pick:null,checked:false};
+  const it=practice.item;
+  return `<div class="panel"><div class="small muted">${TN[e.t]} · ${e.lab} · ${e.dom}</div>
+  <h2>${E(e.title)}</h2>
+  <div class="callout">${E(e.intro)}</div>
+  <h3>Learning targets</h3>
+  ${e.tg.map((t,k)=>`<label class="ck"><input type="checkbox" data-chk="${e.id}.${k}" ${chk[e.id+'.'+k]?'checked':''}>${E(t)}</label>`).join('')}
+  </div>
+  <div class="panel"><h3>Practice <span class="mbadge">unlimited</span></h3>
+  <div class="q"><b>${E(it.q)}</b>
+  <div class="opts">${it.opts.map((o,j)=>`<button class="opt ${practice.checked?(j===it.c?'good':j===practice.pick?'bad':''):''}" data-a="popt" data-j="${j}" aria-pressed="${practice.pick===j}" ${practice.checked?'aria-disabled="true"':''}><b>${ML[j]}.</b> ${E(o)}</button>`).join('')}</div>
+  ${practice.checked?`<div class="callout ${practice.pick===it.c?'good':''}"><b>${practice.pick===it.c?'Tama!':'Hindi tama.'}</b> Tamang sagot: <b>${ML[it.c]}. ${E(it.opts[it.c])}</b><br>${E(it.sol)}</div>`:''}
+  </div>
+  <p><button class="p" data-a="check">Check answer</button><button class="s" data-a="new">New problem</button><button class="p" data-a="startquiz">Check-up (5 items)</button></p>
+  <div class="fb" id="fb"></div></div>`;
+}
+function quizView(){
+  if(!quiz)return '<div class="panel">Walang check-up.</div>';
+  const e=byId(quiz.id),done=quiz.picks.filter(x=>x!==null).length;
+  const score=quiz.submitted?quiz.picks.reduce((s,x,k)=>s+(x===quiz.items[k].c?1:0),0):0;
+  return `<div class="panel"><h2>${E(e.title)} · Check-up</h2>
+  <div class="callout">${quiz.items.length} items · isang beses isusumite · ${done}/${quiz.items.length} nasagutan</div>
+  ${quiz.items.map((it,k)=>`<div class="q"><b>${k+1}.</b> ${E(it.q)}
+    <div class="opts">${it.opts.map((o,j)=>{const chosen=quiz.picks[k]===j;const cls=quiz.submitted?(j===it.c?'good':chosen?'bad':''):'';return`<button class="opt ${cls}" data-a="qopt" data-k="${k}" data-j="${j}" aria-pressed="${chosen}" ${quiz.submitted?'aria-disabled="true"':''}><b>${ML[j]}.</b> ${E(o)}</button>`}).join('')}</div>
+    ${quiz.submitted?`<div class="small muted">${E(it.sol)}</div>`:''}
+  </div>`).join('')}
+  ${quiz.submitted?`<div class="callout good"><b>Score: ${score}/${quiz.items.length}</b></div>`:''}
+  <p>${quiz.submitted?'<button class="s" data-a="go" data-v="weeks">Bumalik sa Aralin</button>':`<button class="p" data-a="submitquiz" ${done<quiz.items.length?'disabled':''}>Isumite ang Check-up</button><button class="s" data-a="go" data-v="weeks">Save and exit</button>`}</p>
+  </div>`;
+}
+function testsView(){
+  const sec=prof.sec||'';const open=(modes.open||{})[sec]||[];
+  const list=[['DX','Diagnostic Test'],['EX','Term Exam']];
+  return `<div class="tabs">${[1,2,3].map(t=>`<button class="${t===TERM?'p':'s'}" data-a="term" data-t="${t}">${TN[t]}</button>`).join('')}</div>
+  ${list.map(([k,n])=>{const code='T'+TERM+k;const isOpen=open.includes(code);return`<div class="panel"><h3>${TN[TERM]} · ${n}</h3>
+  <p class="small muted">${k==='DX'?'Diagnostic: 10 items muna sa version 1.':'Term Exam: 10 items muna sa version 1.'}</p>
+  ${isOpen?`<button class="p" data-a="starttest" data-k="${k}">Simulan ang ${n}</button>`:'<div class="callout">Hindi pa bukas. Bubuksan ito ng teacher/admin.</div>'}
+  </div>`}).join('')}`;
+}
+function testView(){
+  if(!test)return '<div class="panel">Walang test.</div>';
+  const done=test.picks.filter(x=>x!==null).length;
+  const score=test.submitted?test.picks.reduce((s,x,k)=>s+(x===test.items[k].c?1:0),0):0;
+  return `<div class="panel"><h2>${test.name}</h2>
+  <div class="callout">${test.items.length} items · ${done}/${test.items.length} nasagutan</div>
+  ${test.items.map((it,k)=>`<div class="q"><b>${k+1}.</b> ${E(it.q)}
+    <div class="opts">${it.opts.map((o,j)=>{const chosen=test.picks[k]===j;const cls=test.submitted?(j===it.c?'good':chosen?'bad':''):'';return`<button class="opt ${cls}" data-a="topt" data-k="${k}" data-j="${j}" aria-pressed="${chosen}" ${test.submitted?'aria-disabled="true"':''}><b>${ML[j]}.</b> ${E(o)}</button>`}).join('')}</div>
+  </div>`).join('')}
+  ${test.submitted?`<div class="callout good"><b>Score: ${score}/${test.items.length}</b></div>`:''}
+  <p>${test.submitted?'<button class="s" data-a="go" data-v="tests">Bumalik sa Pagsusulit</button>':`<button class="p" data-a="submittest" ${done<test.items.length?'disabled':''}>Isumite</button>`}</p></div>`;
+}
+function resultsView(){
+  const rows=L.filter(e=>quizRes[e.id]).map(e=>{const q=quizRes[e.id];return`<tr><td>${TN[e.t]} · ${e.lab}</td><td>${E(e.title)}</td><td>${q.score}/${q.total}</td><td>${pct(e.id)}%</td></tr>`}).join('');
+  return `<div class="panel"><h2>My Progress</h2>${rows?`<div class="tw"><table><tr><th>Termino</th><th>Aralin</th><th>Check-up</th><th>Mastery</th></tr>${rows}</table></div>`:'<p class="small muted">Wala pang check-up result.</p>'}</div>`;
+}
+function boardView(){
+  const b=[...board].sort((a,c)=>c.score-a.score).slice(0,20);
+  return `<div class="panel"><h2>Leaderboard</h2>${b.length?`<div class="tw"><table><tr><th>#</th><th>Pangalan</th><th>Seksyon</th><th>Score</th></tr>${b.map((x,i)=>`<tr><td>${i+1}</td><td>${E(x.name)}</td><td>${E(x.sec)}</td><td>${x.score}</td></tr>`).join('')}</table></div>`:'<p class="small muted">Wala pang leaderboard entry.</p>'}</div>`;
+}
+function collabView(){
+  return `<div class="panel"><h2>Content Collaborators</h2><p>Ang mga guro at kontributor na tumulong sa mga aralin, slides, at pagsusulit ng PKLP@11.</p>
+  <div class="callout good"><b>${E(CFG.owner)}</b><br><span class="small muted">App Admin</span></div></div>`;
+}
+
+function render(){
+  nav();
+  const app=$('#app');
+  if(V==='home')app.innerHTML=homeView();
+  else if(V==='weeks')app.innerHTML=weeksView();
+  else if(V==='week')app.innerHTML=weekView();
+  else if(V==='quiz')app.innerHTML=quizView();
+  else if(V==='tests')app.innerHTML=testsView();
+  else if(V==='test')app.innerHTML=testView();
+  else if(V==='results')app.innerHTML=resultsView();
+  else if(V==='board')app.innerHTML=boardView();
+  else if(V==='collab')app.innerHTML=collabView();
+  else app.innerHTML=homeView();
+  pbar();
+}
+
+function pbar(){
+  const el=$('#pbar');let code='',pc=0,sub='';
+  if((V==='week'||V==='quiz')&&W){
+    const e=byId(W);code='T'+e.t+'W'+e.w;
+    if(V==='quiz'&&quiz){const done=quiz.picks.filter(x=>x!==null).length;pc=Math.round(100*done/quiz.items.length);sub=done+'/'+quiz.items.length}
+    else{pc=pct(W);sub='Practice'}
+  }else if(V==='test'&&test){const done=test.picks.filter(x=>x!==null).length;pc=Math.round(100*done/test.items.length);code=test.name;sub=done+'/'+test.items.length}
+  else if(['weeks','results','tests'].includes(V)){const ls=L.filter(e=>e.t===TERM);code='Term '+TERM;pc=Math.round(ls.reduce((a,e)=>a+pct(e.id),0)/ls.length);sub='Term progress'}
+  if(!code){el.classList.add('hidden');document.body.classList.remove('has-pb');return}
+  el.classList.remove('hidden');document.body.classList.add('has-pb');
+  el.innerHTML=`<b class="pb-code">${E(code)}</b><div class="pb-bar" role="progressbar" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pc}%"></i></div><span class="pb-txt">${pc}% · ${E(sub)}</span>`;
+}
+
+/* ---------- Actions ---------- */
+function saveProfile(){
+  prof.name=$('#nm')?.value.trim()||'';prof.sec=$('#sc')?.value.trim()||'';
+  S('prof',prof);const m=$('#msg');if(m)m.textContent='Nai-save!';
+  render();
+}
+function checkPractice(){
+  if(!practice||practice.checked)return;
+  if(practice.pick===null){const f=$('#fb');if(f)f.textContent='Pumili muna ng sagot.';return}
+  practice.checked=true;
+  const id=W;prog[id]=prog[id]||{prac:0,att:0};prog[id].att++;
+  if(practice.pick===practice.item.c)prog[id].prac++;
+  S('prog',prog);render();
+}
+function startQuiz(id){
+  const e=byId(id);quiz={id,items:pickItems(e,5),picks:Array(5).fill(null),submitted:false};V='quiz';render();
+}
+function submitQuiz(){
+  if(!quiz||quiz.submitted)return;
+  const score=quiz.picks.reduce((s,x,k)=>s+(x===quiz.items[k].c?1:0),0);
+  quiz.submitted=true;quizRes[quiz.id]={score,total:quiz.items.length,at:Date.now()};
+  S('quizRes',quizRes);
+  board.push({name:prof.name||'Learner',sec:prof.sec||'',score,at:Date.now()});
+  S('board',board);
+  render();
+}
+function startTest(kind){
+  const name=kind==='DX'?'Diagnostic Test':'Term Exam';
+  const pool=L.filter(e=>e.t===TERM).flatMap(e=>e.items);
+  test={kind,name,items:shuffle([...pool]).slice(0,10),picks:Array(10).fill(null),submitted:false};
+  V='test';render();
+}
+function submitTest(){
+  if(!test||test.submitted)return;
+  const score=test.picks.reduce((s,x,k)=>s+(x===test.items[k].c?1:0),0);
+  test.submitted=true;
+  board.push({name:prof.name||'Learner',sec:prof.sec||'',score,at:Date.now()});S('board',board);
+  render();
+}
+function toggleAdmin(){
+  const adm=$('#adm');adm.classList.toggle('hidden');
+  if(adm.classList.contains('hidden'))return;
+  renderAdmin();
+}
+function renderAdmin(){
+  const adm=$('#adm');
+  if(!adminOn){
+    adm.innerHTML=`<div class="panel"><h3>Admin access</h3><label for="pin">Admin PIN</label><input id="pin" type="password" placeholder="Ilagay ang admin PIN">
+    <p><button class="p" data-a="login">Login</button><span class="fb" id="amsg"></span></p>
+    <p class="small muted">Default PIN sa version 1: <b>${E(CFG.adminPin)}</b>. Palitan ito sa CFG.</p></div>`;
+    return;
+  }
+  const secs=[...new Set([prof.sec||'Grade 11',...Object.keys(modes.sections||{})])];
+  adm.innerHTML=`<div class="panel"><h3>Admin panel</h3>
+  <label for="admMode">Default mode</label>
+  <select id="admMode"><option value="A" ${modes.default!=='B'?'selected':''}>Packet (20–30 min)</option><option value="B" ${modes.default==='B'?'selected':''}>Full (50–60 min)</option></select>
+  <h3>Open tests per section</h3>
+  ${secs.map(sec=>{const open=(modes.open||{})[sec]||[];return`<div class="callout"><b>${E(sec)}</b><div class="row">${[1,2,3].map(t=>['DX','EX'].map(k=>`<label class="ck"><input type="checkbox" data-open="${E(sec)}|T${t}${k}" ${open.includes('T'+t+k)?'checked':''}> T${t} ${k}</label>`).join('')).join('')}</div></div>`}).join('')}
+  <p><button class="s" data-a="sync">Sync remote (Apps Script/Sheet)</button><span class="fb" id="amsg"></span></p>
+  <p class="small muted">Version 1: local mode and local test opening. Ang sync ay magiging aktibo kapag napalitan na ang CFG.sheet at CFG.hook.</p>
+  </div>`;
+}
+async function syncRemote(){
+  const m=$('#amsg');
+  if(CFG.hook.includes('PLACEHOLDER')||CFG.sheet.includes('PLACEHOLDER')){
+    if(m)m.textContent='Palitan muna ang CFG.hook at CFG.sheet.';
+    return;
+  }
+  try{
+    if(m)m.textContent='Nag-sync...';
+    const r=await fetch(CFG.hook+(CFG.hook.includes('?')?'&':'?')+'action=modes&_='+Date.now());
+    const d=await r.json();
+    if(d&&(d.default||d.sections)){modes={default:d.default==='B'?'B':'A',sections:d.sections||{},open:d.open||{}};S('modes',modes);renderAdmin();if(m)m.textContent='Nai-sync ang modes.'}
+    else if(m)m.textContent='Walang valid na modes response.';
+  }catch(e){if(m)m.textContent='Sync failed: '+e.message}
+}
+
+/* ---------- Event delegation ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a;
+  if(a==='go'){V=b.dataset.v;render();window.scrollTo(0,0);return}
+  if(a==='term'){TERM=+b.dataset.t;S('term',TERM);render();return}
+  if(a==='open'){W=b.dataset.id;V='week';practice=null;render();window.scrollTo(0,0);return}
+  if(a==='saveprof'){saveProfile();return}
+  if(a==='popt'){if(practice&&!practice.checked){practice.pick=+b.dataset.j;render()}return}
+  if(a==='check'){checkPractice();return}
+  if(a==='new'){practice=null;render();return}
+  if(a==='startquiz'){startQuiz(W);return}
+  if(a==='qopt'){if(quiz&&!quiz.submitted){quiz.picks[+b.dataset.k]=+b.dataset.j;render()}return}
+  if(a==='submitquiz'){submitQuiz();return}
+  if(a==='starttest'){startTest(b.dataset.k);return}
+  if(a==='topt'){if(test&&!test.submitted){test.picks[+b.dataset.k]=+b.dataset.j;render()}return}
+  if(a==='submittest'){submitTest();return}
+  if(a==='admin'){toggleAdmin();return}
+  if(a==='login'){
+    const v=$('#pin')?.value||'';
+    if(v===CFG.adminPin){adminOn=true;S('adminOn',true);renderAdmin()}
+    else{const m=$('#amsg');if(m)m.textContent='Maling PIN.'}
+    return;
+  }
+  if(a==='sync'){syncRemote();return}
+});
+
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='admMode'){modes.default=t.value;S('modes',modes);return}
+  if(t.dataset.open){
+    const [sec,code]=t.dataset.open.split('|');
+    modes.open=modes.open||{};modes.open[sec]=modes.open[sec]||[];
+    const arr=modes.open[sec];
+    if(t.checked){if(!arr.includes(code))arr.push(code)}
+    else{modes.open[sec]=arr.filter(x=>x!==code)}
+    S('modes',modes);return;
+  }
+  if(t.dataset.chk){
+    chk[t.dataset.chk]=t.checked;S('chk',chk);pbar();return;
+  }
+});
+
+/* ---------- Init ---------- */
+if(!prof.name&&!prof.sec)setTimeout(()=>{const n=$('#nm');if(n)n.focus()},300);
+$('#net').textContent=navigator.onLine?'online-ready':'offline-ready';
+render();
+</script>
+</body>
+</html>
