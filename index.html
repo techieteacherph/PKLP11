@@ -54,6 +54,8 @@ label.ck{display:flex;gap:9px;font-weight:500;margin:6px 0;align-items:flex-star
 label.ck input{width:auto;margin-top:4px}
 .tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
 .tabs button{flex:1;min-width:120px}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.subtabs button{flex:1;min-width:100px;font-size:.9rem}
 .fb{font-weight:700;margin-top:8px}
 .ok{color:var(--green)}
 .no{color:var(--red)}
@@ -83,12 +85,24 @@ body.has-pb{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:4px 0}
 .modal{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.62);display:flex;align-items:center;justify-content:center;padding:20px}
 .modal .panel{max-width:420px;margin:0}
+/* Slide frame */
+.sf{aspect-ratio:16/9;display:grid;place-items:center;background:var(--green-pale);border:2px dashed #86efac;border-radius:12px;text-align:center;padding:12px;color:var(--muted);margin:12px 0;overflow:hidden}
+.sf iframe{width:100%;height:100%;border:0;border-radius:10px}
+/* Blackboard notes */
+.chalkboard{background:radial-gradient(ellipse at 30% 20%,#2b5f4a 0%,#1d4d3b 55%,#173f31 100%);color:#f6f3e8;border:8px solid #8b5a2b;border-radius:12px;padding:18px 20px;box-shadow:inset 0 0 40px rgba(0,0,0,.35),0 0 18px rgba(0,0,0,.4);margin-top:8px}
+.chalkboard h3{color:#ffe08a;font-family:"Chalkboard SE","Segoe Print","Bradley Hand","Comic Sans MS",cursive;font-size:1.35rem;letter-spacing:.5px;margin:0 0 10px}
+.chalkboard p{color:#f6f3e8;font-family:Georgia,"Times New Roman",serif;font-size:1.05rem;line-height:1.65;margin:0}
+.ia-x{position:absolute;top:10px;right:10px;border:0;background:var(--green-light);color:var(--green-dark);width:36px;height:36px;border-radius:50%;font-size:1rem;font-weight:700;cursor:pointer}
+/* Question fonts: practice normal, test/quiz largest in body */
+.pq{font-size:1.15rem;line-height:1.5;font-weight:600;margin-bottom:8px}
+.tq{font-size:1.7rem;line-height:1.45;font-weight:700;color:var(--green-dark);margin-bottom:10px}
 @media(max-width:560px){
   header{padding:14px 0}
   .logo-img,.logo-fallback{width:44px;height:44px}
   header h1{font-size:.98rem}
   main{padding:14px 0 60px}
   .panel{padding:15px}
+  .tq{font-size:1.35rem}
 }
 @media print{nav,.no-print,footer,#pbar{display:none!important}}
 </style>
@@ -119,13 +133,14 @@ body.has-pb{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
 <main class="wrap" id="app"></main>
 
 <footer>
-  App & Content Admin: <b>Ma'am Jocelyn</b> · Developer: <b>#explainexplore</b><br>
+  App Admin: <b>Ma'am Jocelyn</b> · Co-Admin: <b>#explainexplore</b><br>
   PKLP@11 · <a href="#" onclick="return false">Privacy Notice</a> ·
   <a href="#" onclick="return false">Terms and Conditions</a> ·
   <a href="#" data-a="go" data-v="collab">Content Collaborators</a>
 </footer>
 
 <div id="pbar" class="pbar hidden" role="status"></div>
+
 <div id="modal" class="modal hidden">
   <div class="panel">
     <h3>Teacher / Admin Login</h3>
@@ -140,9 +155,19 @@ body.has-pb{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
   </div>
 </div>
 
+<div id="notesmodal" class="modal hidden">
+  <div class="panel" style="max-width:620px;position:relative">
+    <button class="ia-x" data-a="closenotes" aria-label="Close">×</button>
+    <div class="chalkboard">
+      <h3>INTRO IN SHORT</h3>
+      <p id="notescontent"></p>
+    </div>
+  </div>
+</div>
+
 <script>
 /* =========================================================
-   PKLP@11 — Version 1.1
+   PKLP@11 — Version 1.2
    Theme: Green · Light Grey
    Sheets: Lessons, Bank, Links, Collaborators, ClassList
    Student code = PANGALAN
@@ -150,16 +175,12 @@ body.has-pb{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
 
 const APP='PKLP@11';
 const CFG={
-  /* === GOOGLE SHEETS (publish to web) === */
-  sheet:'1IMvyiScbkeVM_oflZTkWk0F6N5de9s_RxOxdxTvh6LM',       // Lessons / Bank / Collaborators / ClassList
-  linksSheet:'1956ujJykHbh52Sk4QHObqKg0zv1tmtkZeMiUfovmSlM',  // Links (Slides / PDF / Video)
-  /* === APPS SCRIPT (optional) === */
+  sheet:'1IMvyiScbkeVM_oflZTkWk0F6N5de9s_RxOxdxTvh6LM',
+  linksSheet:'1956ujJykHbh52Sk4QHObqKg0zv1tmtkZeMiUfovmSlM',
   hook:'PLACEHOLDER',
-  /* === BRANDING === */
   logo:'pklp11_logo.png',
   owner:"Ma'am Jocelyn",
   coAdmin:'#explainexplore',
-  /* === ACCESS CODES === */
   adminCodes:['JLAGS@2026','NJOHN@2026'],
   teacherCodes:['PKLP121210','PKLP121410','PKLP121610','PKLP121810'],
   studentCodePattern:/^[A-Z]{3}\d{6}$/
@@ -208,6 +229,12 @@ let bank=J('bankSheet',null)||[];
 let links=J('linksSheet',null)||{};
 let collaborators=J('collaborators',null)||[];
 let classList=J('classList',[])||[];
+let resources=J('resources',{})||{};
+let teacherAccounts=J('teacherAccounts',{})||{};
+let results=J('results',[])||[];
+let adminTab='mode';
+let resLesson='T1W1';
+let secTeacher=CFG.teacherCodes[0];
 
 /* ---------- Built-in fallback lessons ---------- */
 function genericItems(topic,concept){
@@ -337,13 +364,7 @@ async function fetchCollaboratorsFromSheet(){
     const r=rows[i];
     const name=(r[0]||'').trim();
     if(!name||name.toUpperCase().includes('SAMPLE'))continue;
-    out.push({
-      name,
-      photo:(r[1]||'').trim(),
-      school:(r[2]||'').trim(),
-      position:(r[3]||'').trim(),
-      contributions:(r[4]||'').trim()
-    });
+    out.push({name,photo:(r[1]||'').trim(),school:(r[2]||'').trim(),position:(r[3]||'').trim(),contributions:(r[4]||'').trim()});
   }
   if(out.length){collaborators=out;S('collaborators',out)}
 }
@@ -360,33 +381,33 @@ async function fetchClassListFromSheet(){
   if(out.length){classList=out;S('classList',out)}
 }
 
+/* ---------- Embed helper ---------- */
+function toEmbed(url){
+  if(!url)return '';
+  url=String(url).trim();
+  let m=url.match(/docs\.google\.com\/presentation\/d\/([\w-]+)/);
+  if(m)return 'https://docs.google.com/presentation/d/'+m[1]+'/embed';
+  m=url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=|thumbnail\?id=)([\w-]+)/);
+  if(m)return 'https://drive.google.com/file/d/'+m[1]+'/preview';
+  m=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{11})/);
+  if(m)return 'https://www.youtube.com/embed/'+m[1];
+  return url;
+}
+
 /* ---------- Bank helpers ---------- */
 function bankByCode(code,kind){return bank.filter(b=>b.code===code&&b.kind===kind)}
 function bankForTerm(term,kind){return bank.filter(b=>b.code==='T'+term&&b.kind===kind)}
 function pickQuizItems(lesson,kind,count=5){
   let pool=bankByCode(lesson.code,kind);
-  if(pool.length<count){
-    const other=kind==='PR'?'CK':'PR';
-    pool=pool.concat(bankByCode(lesson.code,other));
-  }
-  if(pool.length<count&&lesson.items){
-    pool=pool.concat(lesson.items.map(x=>({q:x.q,opts:x.opts,c:x.c,sol:x.sol||'',skill:x.sk||''})));
-  }
-  if(pool.length<count){
-    pool=pool.concat(genericItems(lesson.title,`konseptong pangkasaysayan tungkol sa ${lesson.title}`).map(x=>({q:x.q,opts:x.opts,c:x.c,sol:x.sol||''})));
-  }
+  if(pool.length<count){const other=kind==='PR'?'CK':'PR';pool=pool.concat(bankByCode(lesson.code,other))}
+  if(pool.length<count&&lesson.items){pool=pool.concat(lesson.items.map(x=>({q:x.q,opts:x.opts,c:x.c,sol:x.sol||'',skill:x.sk||''})))}
+  if(pool.length<count){pool=pool.concat(genericItems(lesson.title,`konseptong pangkasaysayan tungkol sa ${lesson.title}`).map(x=>({q:x.q,opts:x.opts,c:x.c,sol:x.sol||''})))}
   return shuffle([...pool]).slice(0,count).map(b=>({q:b.q,opts:b.opts,c:b.c,sol:b.sol||'',skill:b.skill||''}));
 }
 function pickTestItems(term,kind,count=10){
   let pool=bankForTerm(term,kind);
-  if(pool.length<count){
-    const other=kind==='DX'?'EX':'DX';
-    pool=pool.concat(bankForTerm(term,other));
-  }
-  if(pool.length<count){
-    const ls=lessons.filter(l=>l.t===term);
-    ls.forEach(l=>{if(l.items)pool=pool.concat(l.items.map(x=>({q:x.q,opts:x.opts,c:x.c,sol:x.sol||'',skill:x.sk||''})))});
-  }
+  if(pool.length<count){const other=kind==='DX'?'EX':'DX';pool=pool.concat(bankForTerm(term,other))}
+  if(pool.length<count){const ls=lessons.filter(l=>l.t===term);ls.forEach(l=>{if(l.items)pool=pool.concat(l.items.map(x=>({q:x.q,opts:x.opts,c:x.c,sol:x.sol||'',skill:x.sk||''})))})}
   if(pool.length<count)pool=pool.concat(genericItems('Term '+term,'kasaysayan at lipunan'));
   return shuffle([...pool]).slice(0,count).map(b=>({q:b.q,opts:b.opts,c:b.c,sol:b.sol||'',skill:b.skill||''}));
 }
@@ -404,6 +425,19 @@ function pct(id){
 function overall(){const ls=getLessons();return ls.length?Math.round(ls.reduce((s,e)=>s+pct(e.id),0)/ls.length):0}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
+/* ---------- Resources merge ---------- */
+function lessonResources(code){
+  const r=resources[code]||{};
+  const ls=links[code]||[];
+  const find=(re)=>{const x=ls.find(y=>re.test((y.type||'')+' '+(y.title||'')));return x?x.url:''};
+  return {
+    slides:r.slides||find(/slide|presentation/i)||'',
+    pdf:r.pdf||find(/pdf|handout/i)||'',
+    yt:r.yt||find(/youtube|video|yt/i)||'',
+    extra:ls
+  };
+}
+
 /* ---------- Login ---------- */
 function renderLogin(){
   $('#app').innerHTML=`<div class="panel"><h2>Student Access</h2>
@@ -415,10 +449,7 @@ function renderLogin(){
 }
 function studentLogin(){
   const code=($('#scode')?.value||'').trim().toUpperCase();
-  if(!CFG.studentCodePattern.test(code)){
-    const m=$('#lmsg');if(m)m.textContent='Maling format. Dapat 3 uppercase letters + 6 digits.';
-    return;
-  }
+  if(!CFG.studentCodePattern.test(code)){const m=$('#lmsg');if(m)m.textContent='Maling format. Dapat 3 uppercase letters + 6 digits.';return}
   prof.code=code;prof.name=code;prof.role='student';
   const entry=classList.find(c=>c.code===code);
   if(entry&&entry.sec)prof.sec=entry.sec;
@@ -427,12 +458,13 @@ function studentLogin(){
 function teacherLogin(){
   const code=($('#teacherCode')?.value||'').trim();
   if(CFG.adminCodes.includes(code)){
-    prof.role='admin';prof.code=code;prof.name=ADMIN_NAMES[code]||code;S('prof',prof);
-    $('#modal').classList.add('hidden');V='home';render();renderAdmin();return;
+    prof.role='admin';prof.code=code;prof.name=ADMIN_NAMES[code]||code;
+    S('prof',prof);$('#modal').classList.add('hidden');V='home';render();renderAdmin();return;
   }
   if(CFG.teacherCodes.includes(code)){
-    prof.role='teacher';prof.code=code;prof.name=code;S('prof',prof);
-    $('#modal').classList.add('hidden');V='home';render();renderAdmin();return;
+    prof.role='teacher';prof.code=code;prof.name=code;
+    const sec=teacherAccounts[code]||'';if(sec)prof.sec=sec;
+    S('prof',prof);$('#modal').classList.add('hidden');V='home';render();renderAdmin();return;
   }
   const m=$('#tmsg');if(m)m.textContent='Hindi recognized ang code.';
 }
@@ -463,16 +495,26 @@ function weekView(){
   const e=byId(W);if(!e)return '<div class="panel">Hindi mahanap ang aralin.</div>';
   if(!practice)practice={item:pickQuizItems(e,'PR',1)[0],pick:null,checked:false};
   const it=practice.item;
-  const ls=links[e.code]||[];
-  return `<div class="panel"><div class="small muted">${TN[e.t]} · ${e.lab}${e.dom?' · '+e.dom:''}</div>
+  const res=lessonResources(e.code);
+  const slideFrame=res.slides
+    ?`<div class="sf"><iframe src="${E(toEmbed(res.slides))}" allowfullscreen loading="lazy"></iframe></div>`
+    :`<div class="sf"><div><b>Slide placeholder</b><p class="small muted">Walang naka-link na slides para sa araling ito.<br>I-add sa Admin → Resources.</p></div></div>`;
+  const extraLinks=res.extra.filter(x=>!res.slides||x.url!==res.slides);
+  return `<div class="panel">
+  <div class="small muted">${TN[e.t]} · ${e.lab}${e.dom?' · '+e.dom:''}</div>
   <h2>${E(e.title)}</h2>
-  <div class="callout">${E(e.intro)}</div>
+  ${slideFrame}
+  <p><button class="s" data-a="viewnotes" data-id="${e.id}">📝 View Notes (INTRO IN SHORT)</button></p>
   <h3>Learning targets</h3>
   ${e.tg.map((t,k)=>`<label class="ck"><input type="checkbox" data-chk="${e.id}.${k}" ${chk[e.id+'.'+k]?'checked':''}>${E(t)}</label>`).join('')}
-  ${ls.length?`<h3>Resources</h3>${ls.map(x=>`<p><a href="${E(x.url)}" target="_blank" rel="noopener">${E(x.title)}</a> <span class="small muted">(${E(x.type)})</span></p>`).join('')}`:''}
+  ${(res.pdf||res.yt||extraLinks.length)?`<h3>Resources</h3>
+    ${res.pdf?`<p><a href="${E(res.pdf)}" target="_blank" rel="noopener">📄 PDF Handout</a></p>`:''}
+    ${res.yt?`<p><a href="${E(res.yt)}" target="_blank" rel="noopener">▶️ YouTube Video</a></p>`:''}
+    ${extraLinks.map(x=>`<p><a href="${E(x.url)}" target="_blank" rel="noopener">${E(x.title)}</a> <span class="small muted">(${E(x.type)})</span></p>`).join('')}
+  `:''}
   </div>
   <div class="panel"><h3>Practice <span class="mbadge">unlimited</span></h3>
-  <div class="q"><b>${E(it.q)}</b>
+  <div class="q"><div class="pq">${E(it.q)}</div>
   <div class="opts">${it.opts.map((o,j)=>`<button class="opt ${practice.checked?(j===it.c?'good':j===practice.pick?'bad':''):''}" data-a="popt" data-j="${j}" aria-pressed="${practice.pick===j}" ${practice.checked?'aria-disabled="true"':''}><b>${ML[j]}.</b> ${E(o)}</button>`).join('')}</div>
   ${practice.checked?`<div class="callout ${practice.pick===it.c?'good':''}"><b>${practice.pick===it.c?'Tama!':'Hindi tama.'}</b> Tamang sagot: <b>${ML[it.c]}. ${E(it.opts[it.c])}</b><br>${E(it.sol)}</div>`:''}
   </div>
@@ -485,7 +527,7 @@ function quizView(){
   const score=quiz.submitted?quiz.picks.reduce((s,x,k)=>s+(x===quiz.items[k].c?1:0),0):0;
   return `<div class="panel"><h2>${E(e.title)} · Check-up</h2>
   <div class="callout">${quiz.items.length} items · isang beses isusumite · ${done}/${quiz.items.length} nasagutan</div>
-  ${quiz.items.map((it,k)=>`<div class="q"><b>${k+1}.</b> ${E(it.q)}
+  ${quiz.items.map((it,k)=>`<div class="q"><div class="tq">${k+1}. ${E(it.q)}</div>
     <div class="opts">${it.opts.map((o,j)=>{const chosen=quiz.picks[k]===j;const cls=quiz.submitted?(j===it.c?'good':chosen?'bad':''):'';return`<button class="opt ${cls}" data-a="qopt" data-k="${k}" data-j="${j}" aria-pressed="${chosen}" ${quiz.submitted?'aria-disabled="true"':''}><b>${ML[j]}.</b> ${E(o)}</button>`}).join('')}</div>
     ${quiz.submitted?`<div class="small muted">${E(it.sol)}</div>`:''}
   </div>`).join('')}
@@ -508,7 +550,7 @@ function testView(){
   const score=test.submitted?test.picks.reduce((s,x,k)=>s+(x===test.items[k].c?1:0),0):0;
   return `<div class="panel"><h2>${test.name}</h2>
   <div class="callout">${test.items.length} items · ${done}/${test.items.length} nasagutan</div>
-  ${test.items.map((it,k)=>`<div class="q"><b>${k+1}.</b> ${E(it.q)}
+  ${test.items.map((it,k)=>`<div class="q"><div class="tq">${k+1}. ${E(it.q)}</div>
     <div class="opts">${it.opts.map((o,j)=>{const chosen=test.picks[k]===j;const cls=test.submitted?(j===it.c?'good':chosen?'bad':''):'';return`<button class="opt ${cls}" data-a="topt" data-k="${k}" data-j="${j}" aria-pressed="${chosen}" ${test.submitted?'aria-disabled="true"':''}><b>${ML[j]}.</b> ${E(o)}</button>`}).join('')}</div>
   </div>`).join('')}
   ${test.submitted?`<div class="callout good"><b>Score: ${score}/${test.items.length}</b></div>`:''}
@@ -577,6 +619,9 @@ function submitQuiz(){
   const score=quiz.picks.reduce((s,x,k)=>s+(x===quiz.items[k].c?1:0),0);
   quiz.submitted=true;quizRes[quiz.id]={score,total:quiz.items.length,at:Date.now()};
   S('quizRes',quizRes);
+  const e=byId(quiz.id);
+  results.push({code:prof.code,sec:prof.sec||'',activity:(e?e.title:'Lesson')+' · Check-up',score,total:quiz.items.length,at:Date.now()});
+  S('results',results);
   board.push({name:prof.name||prof.code,sec:prof.sec||'',score,at:Date.now()});
   S('board',board);render();
 }
@@ -589,6 +634,8 @@ function submitTest(){
   if(!test||test.submitted)return;
   const score=test.picks.reduce((s,x,k)=>s+(x===test.items[k].c?1:0),0);
   test.submitted=true;
+  results.push({code:prof.code,sec:prof.sec||'',activity:test.name+' · Term '+TERM,score,total:test.items.length,at:Date.now()});
+  S('results',results);
   board.push({name:prof.name||prof.code,sec:prof.sec||'',score,at:Date.now()});S('board',board);
   render();
 }
@@ -597,6 +644,8 @@ function toggleAdmin(){
   if(adm.classList.contains('hidden'))return;
   renderAdmin();
 }
+
+/* ---------- Admin panel ---------- */
 function renderAdmin(){
   const adm=$('#adm');
   const allowed=prof.role==='admin'||prof.role==='teacher';
@@ -604,22 +653,63 @@ function renderAdmin(){
     adm.innerHTML=`<div class="panel"><h3>Admin access</h3><p>Teacher o admin code ang kailangan.</p><p><button class="p" data-a="showteacher">Teacher/Admin Login</button></p></div>`;
     return;
   }
-  const secs=[...new Set([prof.sec||'Grade 11',...Object.keys(modes.sections||{}),...classList.map(c=>c.sec).filter(Boolean)])];
+  const tabs=[['mode','Mode'],['classlist','Class List'],['resources','Resources'],['section','Section'],['results','Results']];
+  let content='';
+  if(adminTab==='mode')content=modeTab();
+  else if(adminTab==='classlist')content=classlistTab();
+  else if(adminTab==='resources')content=resourcesTab();
+  else if(adminTab==='section')content=sectionTab();
+  else if(adminTab==='results')content=resultsTab();
   adm.innerHTML=`<div class="panel"><h3>Admin panel</h3>
   <div class="callout">Role: <b>${E(prof.role)}</b> · ${E(CFG.owner)} (Co-Admin: ${E(CFG.coAdmin)})</div>
-  <label for="admMode">Default mode</label>
+  <div class="subtabs">${tabs.map(([k,l])=>`<button class="${adminTab===k?'p':'s'}" data-a="admintab" data-tab="${k}">${l}</button>`).join('')}</div>
+  ${content}</div>`;
+}
+function modeTab(){
+  const secs=[...new Set([prof.sec||'Grade 11',...Object.keys(modes.sections||{}),...classList.map(c=>c.sec).filter(Boolean)])];
+  return `<label for="admMode">Default mode</label>
   <select id="admMode"><option value="A" ${modes.default!=='B'?'selected':''}>Packet (20–30 min)</option><option value="B" ${modes.default==='B'?'selected':''}>Full (50–60 min)</option></select>
   <h3>Open tests per section</h3>
-  ${secs.map(sec=>{const open=(modes.open||{})[sec]||[];return`<div class="callout"><b>${E(sec)}</b><div class="row">${[1,2,3].map(t=>['DX','EX'].map(k=>`<label class="ck"><input type="checkbox" data-open="${E(sec)}|T${t}${k}" ${open.includes('T'+t+k)?'checked':''}> T${t} ${k}</label>`).join('')).join('')}</div></div>`}).join('')}
-  <h3>Class List (Student Codes)</h3>
-  <p class="small muted">Upload CSV or TXT with one student code per line (hal. ABC123456). Optional: <code>ABC123456,Rizal</code> para sa section. Ang list ay nakaimbak sa device at maaaring i-sync sa <b>ClassList</b> sheet sa shared drive.</p>
+  ${secs.map(sec=>{const open=(modes.open||{})[sec]||[];return`<div class="callout"><b>${E(sec)}</b><div class="row">${[1,2,3].map(t=>['DX','EX'].map(k=>`<label class="ck"><input type="checkbox" data-open="${E(sec)}|T${t}${k}" ${open.includes('T'+t+k)?'checked':''}> T${t} ${k}</label>`).join('')).join('')}</div></div>`}).join('')}`;
+}
+function classlistTab(){
+  return `<p class="small muted">Upload CSV or TXT with one student code per line (hal. ABC123456). Optional: <code>ABC123456,Rizal</code> para sa section.</p>
   <input type="file" id="classlist-file" accept=".csv,.txt" style="display:none">
   <p><button class="p" data-a="uploadclasslist">Upload Class List</button> <button class="s" data-a="clearclasslist">Clear</button><span class="fb" id="cl-msg"></span></p>
   <p class="small muted">Class list: <b>${classList.length}</b> student code${classList.length===1?'':'s'}</p>
-  ${classList.length?`<div class="tw"><table><tr><th>Student Code</th><th>Section</th></tr>${classList.slice(0,20).map(c=>`<tr><td>${E(c.code)}</td><td>${E(c.sec||'—')}</td></tr>`).join('')}</table></div>${classList.length>20?`<p class="small muted">...and ${classList.length-20} more</p>`:''}`:''}
-  <p><button class="s" data-a="sync">Sync remote</button><span class="fb" id="amsg"></span></p>
-  <p class="small muted">Version 1: local mode and local test opening. Ang sync ay magiging aktibo kapag napalitan na ang CFG.hook.</p>
-  </div>`;
+  ${classList.length?`<div class="tw"><table><tr><th>Student Code</th><th>Section</th></tr>${classList.slice(0,20).map(c=>`<tr><td>${E(c.code)}</td><td>${E(c.sec||'—')}</td></tr>`).join('')}</table></div>${classList.length>20?`<p class="small muted">...and ${classList.length-20} more</p>`:''}`:''}`;
+}
+function resourcesTab(){
+  const ls=getLessons();
+  if(!ls.find(l=>l.code===resLesson)&&ls.length)resLesson=ls[0].code;
+  const r=resources[resLesson]||{};
+  return `<label for="reslesson">Lesson</label>
+  <select id="reslesson">${ls.map(l=>`<option value="${l.code}" ${l.code===resLesson?'selected':''}>${l.code} — ${E(l.title)}</option>`).join('')}</select>
+  <label for="resslides">Slides URL (Google Slides)</label>
+  <input id="resslides" value="${E(r.slides||'')}" placeholder="https://docs.google.com/presentation/d/...">
+  <label for="respdf">PDF Handout URL (Google Drive / PDF)</label>
+  <input id="respdf" value="${E(r.pdf||'')}" placeholder="https://drive.google.com/file/d/...">
+  <label for="resyt">YouTube Link</label>
+  <input id="resyt" value="${E(r.yt||'')}" placeholder="https://youtube.com/watch?v=...">
+  <p><button class="p" data-a="saveres">Save Resources</button><button class="s" data-a="clearres">Clear</button><span class="fb" id="resmsg"></span></p>
+  <p class="small muted">Ang resources ay nakaimbak sa device na ito at makikita sa lesson view. Puwede ring i-sync sa Links sheet sa pamamagitan ng Apps Script.</p>`;
+}
+function sectionTab(){
+  const isAdm=prof.role==='admin';
+  const code=isAdm?secTeacher:prof.code;
+  const sec=teacherAccounts[code]||'';
+  return `${isAdm?`<label for="secteacher">Teacher Code</label>
+  <select id="secteacher">${CFG.teacherCodes.map(c=>`<option value="${c}" ${c===secTeacher?'selected':''}>${c}${teacherAccounts[c]?' — '+E(teacherAccounts[c]):''}</option>`).join('')}</select>`:`<div class="callout">Teacher code: <b>${E(prof.code)}</b></div>`}
+  <label for="secinput">Class Section</label>
+  <input id="secinput" value="${E(sec)}" placeholder="e.g., Grade 11 – Rizal">
+  <p><button class="p" data-a="savesection">Save Section</button><span class="fb" id="secmsg"></span></p>
+  <p class="small muted">Ang section na ito ay gagamitin sa <b>Results</b> tab para makita ang results ng mga mag-aaral sa nasabing section.</p>`;
+}
+function resultsTab(){
+  const section=prof.role==='admin'?'':(prof.sec||'');
+  const list=results.filter(r=>!section||r.sec===section).sort((a,b)=>b.at-a.at);
+  return `<p class="small muted">${section?'Results para sa section: <b>'+E(section)+'</b>':'Lahat ng results'}</p>
+  ${list.length?`<div class="tw"><table><tr><th>Student Code</th><th>Section</th><th>Activity</th><th>Score</th><th>Date</th></tr>${list.map(r=>`<tr><td>${E(r.code)}</td><td>${E(r.sec||'—')}</td><td>${E(r.activity)}</td><td>${r.score}/${r.total}</td><td>${new Date(r.at).toLocaleString()}</td></tr>`).join('')}</table></div>`:'<p class="small muted">Wala pang results.</p>'}`;
 }
 function handleClassListUpload(file){
   const reader=new FileReader();
@@ -642,17 +732,6 @@ function handleClassListUpload(file){
     }
   };
   reader.readAsText(file);
-}
-async function syncRemote(){
-  const m=$('#amsg');
-  if(CFG.hook.includes('PLACEHOLDER')){if(m)m.textContent='Palitan muna ang CFG.hook.';return}
-  try{
-    if(m)m.textContent='Nag-sync...';
-    const r=await fetch(CFG.hook+(CFG.hook.includes('?')?'&':'?')+'action=modes&_='+Date.now());
-    const d=await r.json();
-    if(d&&(d.default||d.sections)){modes={default:d.default==='B'?'B':'A',sections:d.sections||{},open:d.open||{}};S('modes',modes);renderAdmin();if(m)m.textContent='Nai-sync ang modes.'}
-    else if(m)m.textContent='Walang valid na modes response.';
-  }catch(e){if(m)m.textContent='Sync failed: '+e.message}
 }
 
 /* ---------- Event delegation ---------- */
@@ -677,14 +756,38 @@ document.addEventListener('click',e=>{
   if(a==='showteacher'){$('#modal').classList.remove('hidden');return}
   if(a==='closemodal'){$('#modal').classList.add('hidden');return}
   if(a==='teacherlogin'){teacherLogin();return}
-  if(a==='sync'){syncRemote();return}
+  if(a==='admintab'){adminTab=b.dataset.tab;renderAdmin();return}
   if(a==='uploadclasslist'){$('#classlist-file').click();return}
   if(a==='clearclasslist'){classList=[];S('classList',[]);renderAdmin();return}
+  if(a==='saveres'){
+    const code=$('#reslesson')?.value||resLesson;
+    resources[code]={slides:$('#resslides')?.value.trim()||'',pdf:$('#respdf')?.value.trim()||'',yt:$('#resyt')?.value.trim()||''};
+    S('resources',resources);
+    const m=$('#resmsg');if(m)m.textContent='Nai-save!';
+    return;
+  }
+  if(a==='clearres'){delete resources[resLesson];S('resources',resources);renderAdmin();return}
+  if(a==='savesection'){
+    const code=prof.role==='admin'?secTeacher:prof.code;
+    const sec=$('#secinput')?.value.trim()||'';
+    teacherAccounts[code]=sec;S('teacherAccounts',teacherAccounts);
+    if(code===prof.code){prof.sec=sec;S('prof',prof)}
+    const m=$('#secmsg');if(m)m.textContent='Nai-save!';
+    return;
+  }
+  if(a==='viewnotes'){
+    const e=byId(b.dataset.id);
+    if(e){$('#notescontent').textContent=e.intro||'';$('#notesmodal').classList.remove('hidden')}
+    return;
+  }
+  if(a==='closenotes'){$('#notesmodal').classList.add('hidden');return}
 });
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='admMode'){modes.default=t.value;S('modes',modes);return}
   if(t.id==='classlist-file'){if(t.files&&t.files[0])handleClassListUpload(t.files[0]);return}
+  if(t.id==='reslesson'){resLesson=t.value;renderAdmin();return}
+  if(t.id==='secteacher'){secTeacher=t.value;renderAdmin();return}
   if(t.dataset.open){
     const [sec,code]=t.dataset.open.split('|');
     modes.open=modes.open||{};modes.open[sec]=modes.open[sec]||[];
@@ -699,8 +802,8 @@ document.addEventListener('change',e=>{
 /* ---------- Init ---------- */
 (async function init(){
   if(!prof.code)V='login';else V='home';
-  // Migration: student name = code
   if(prof.code&&prof.role==='student'&&prof.name!==prof.code){prof.name=prof.code;S('prof',prof)}
+  if(prof.role==='teacher'&&teacherAccounts[prof.code]){prof.sec=teacherAccounts[prof.code];S('prof',prof)}
   $('#net').textContent=navigator.onLine?'online-ready':'offline-ready';
   if(navigator.onLine){
     await Promise.all([
